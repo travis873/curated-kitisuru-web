@@ -11,6 +11,7 @@ const navItems = [
   ['Gallery', '/gallery'],
   ['Brochures', '/brochures'],
   ['Contact', '/contact'],
+  ['Style Lab', '/style-lab'],
 ];
 
 export function SiteShell({ children }) {
@@ -42,6 +43,7 @@ export function SiteShell({ children }) {
         <div className="footer-links">
           <Link href="/investment">Investment Pack</Link>
           <Link href="/brochures">Brochures</Link>
+          <Link href="/style-lab">Style Lab</Link>
           <Link href="/contact">Contact</Link>
         </div>
       </footer>
