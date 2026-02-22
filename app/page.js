@@ -1,105 +1,64 @@
-'use client';
+import Link from 'next/link';
+import { AssetShowcase } from '../components/asset-showcase';
+import { ContentGrid, MetricsStrip, PageHero } from '../components/site-shell';
 
-import { useEffect, useMemo, useState } from 'react';
-
-const highlights = [
-  { label: 'Exclusive Units', value: '210' },
-  { label: 'Projected ROI', value: '15-25%' },
-  { label: 'Development Value', value: 'KES 1.02B' },
+const metrics = [
+  { label: 'Gross Development Value', value: 'KES 1.02B', note: 'Curated mixed unit portfolio' },
+  { label: 'Projected Rental Return', value: '15-25%', note: 'Traditional + short-stay strategy' },
+  { label: 'Limited Inventory', value: '210 Units', note: 'Curated release cadence' },
 ];
 
-const fallbackRenders = ['/reference/image-1-1.jpg', '/reference/image-7-1.jpg', '/reference/image-12-1.jpg'];
+const pillars = [
+  {
+    index: '01',
+    title: 'Architectural Clarity',
+    copy: 'Every touchpoint of the development is designed with intentional proportion, daylight choreography, and enduring material logic.',
+  },
+  {
+    index: '02',
+    title: 'Investor Intelligence',
+    copy: 'Capital strategy, rentability assumptions, and demand segmentation are integrated into a single operating narrative.',
+  },
+  {
+    index: '03',
+    title: 'Hospitality Layer',
+    copy: 'Lifestyle infrastructure and smart operations convert static real estate into a premium recurring-income product.',
+  },
+];
 
-export default function PublicPage() {
-  const [assets, setAssets] = useState({ renders: [], brochures: [], images: [] });
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const response = await fetch('/api/assets', { cache: 'no-store' });
-        const data = await response.json();
-        if (response.ok) {
-          setAssets(data.assets);
-        }
-      } catch {
-        return;
-      }
-    };
-
-    load();
-  }, []);
-
-  const heroRenders = useMemo(() => {
-    if (assets.renders.length > 0) {
-      return assets.renders.slice(0, 3).map((item) => item.url);
-    }
-    return fallbackRenders;
-  }, [assets.renders]);
-
-  const galleryImages = assets.images.length > 0 ? assets.images.map((item) => item.url) : fallbackRenders;
-
+export default function HomePage() {
   return (
-    <div className="page public-page">
-      <div className="backdrop" />
-      <header className="hero shell">
-        <p className="eyebrow">Investment Opportunity</p>
-        <h1>Curated Kitisuru</h1>
-        <p className="lead">
-          A premium residential development in Nairobi&apos;s most prestigious address, presented in a
-          fast, immersive digital format built for investor conversion.
-        </p>
-        <div className="metrics">
-          {highlights.map((item) => (
-            <article key={item.label} className="metric-card">
-              <p>{item.label}</p>
-              <strong>{item.value}</strong>
-            </article>
-          ))}
+    <>
+      <PageHero
+        eyebrow="A New Nairobi Benchmark"
+        title="Curated Kitisuru"
+        copy="An investor-grade residential experience engineered with restraint, precision, and emotional resonance."
+        kicker="Apple-level simplicity in interface. Institutional-level rigor in the proposition."
+      />
+      <MetricsStrip items={metrics} />
+      <section className="feature-band shell">
+        <div>
+          <p className="eyebrow">Primary Renders</p>
+          <h2>Three cinematic perspectives. One coherent narrative.</h2>
+          <p>
+            The render suite drives first-impression quality across ads, listings, investor decks, and
+            direct outreach funnels.
+          </p>
         </div>
-      </header>
-
-      <main className="shell main-grid">
-        <section className="panel showcase-panel">
-          <div className="panel-header">
-            <p className="eyebrow">Renders</p>
-            <h2>Visual Story</h2>
-          </div>
-          <div className="showcase-grid">
-            {heroRenders.map((url) => (
-              <img key={url} src={url} alt="Curated Kitisuru render" loading="lazy" />
-            ))}
-          </div>
-        </section>
-
-        <section className="panel brochures-panel">
-          <div className="panel-header">
-            <p className="eyebrow">Investor Documents</p>
-            <h2>Brochures</h2>
-          </div>
-          <div className="brochure-list">
-            {assets.brochures.length === 0 ? <p>No brochures uploaded yet.</p> : null}
-            {assets.brochures.map((brochure) => (
-              <a key={brochure.url} href={brochure.url} target="_blank" rel="noreferrer" className="brochure-card">
-                <span>PDF</span>
-                <strong>{brochure.pathname.split('/').pop()}</strong>
-                <em>Open document</em>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section className="panel gallery-panel">
-          <div className="panel-header">
-            <p className="eyebrow">Lifestyle</p>
-            <h2>Gallery</h2>
-          </div>
-          <div className="gallery-grid">
-            {galleryImages.map((url) => (
-              <img key={url} src={url} alt="Curated Kitisuru lifestyle" loading="lazy" />
-            ))}
-          </div>
-        </section>
-      </main>
-    </div>
+        <AssetShowcase type="renders" />
+      </section>
+      <ContentGrid title="Core Pillars" items={pillars} />
+      <section className="cta-ribbon shell">
+        <div>
+          <p className="eyebrow">Proceed</p>
+          <h2>Explore the full 10-page investor architecture.</h2>
+        </div>
+        <div className="cta-links">
+          <Link href="/investment">Open Investment Thesis</Link>
+          <Link href="/gallery">View Spatial Gallery</Link>
+          <Link href="/contact">Request Access</Link>
+        </div>
+      </section>
+    </>
   );
 }
