@@ -1,0 +1,164 @@
+.loanPage {
+  margin-top: 1.1rem;
+  margin-bottom: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero,
+.panel {
+  border-radius: 24px;
+  border: 1px solid #fff9;
+  background: linear-gradient(165deg, #f7f4e7f0, #e6f0dcde 54%, #dce8f3d9);
+  box-shadow: 0 20px 36px #2f3b241a;
+  padding: clamp(1rem, 2.8vw, 1.6rem);
+}
+
+.hero {
+  background: radial-gradient(circle at 88% 12%, #ffe7b5a3 0%, #0000 34%),
+    radial-gradient(circle at 12% 10%, #d9efc8ad 0%, #0000 38%),
+    linear-gradient(165deg, #f7f4e7f0, #e6f0dcde 54%, #dce8f3d9);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #5b7347;
+}
+
+.hero h1 {
+  margin: 0.45rem 0 0;
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  color: #1e2c2a;
+}
+
+.hero p {
+  margin: 0.8rem 0 0;
+  max-width: 64ch;
+  color: #2f403c;
+  line-height: 1.6;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.controls label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.93rem;
+  color: #2a332f;
+}
+
+.controls input,
+.controls select,
+.sectionHeading button {
+  border: 1px solid #ffffffc4;
+  background: #ffffffe0;
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 0.6rem 0.72rem;
+  font: inherit;
+}
+
+.controls input[type='range'] {
+  padding: 0;
+  accent-color: #6b8f51;
+}
+
+.metrics {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.metrics article,
+.tips article {
+  border: 1px solid #ffffffe0;
+  border-radius: 14px;
+  background: #ffffffe6;
+  padding: 0.8rem;
+}
+
+.metrics p,
+.tips p {
+  margin: 0;
+  color: #48564f;
+  line-height: 1.45;
+}
+
+.metrics h2,
+.tips h4,
+.sectionHeading h3 {
+  margin: 0.35rem 0 0;
+  color: #20312f;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.sectionHeading p {
+  margin: 0.35rem 0 0;
+  color: #4a5952;
+}
+
+.sectionHeading button {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1e2d2a;
+}
+
+.tips {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.tableWrap {
+  margin-top: 0.85rem;
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid #ffffffe8;
+  background: #ffffffe8;
+}
+
+.tableWrap table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.tableWrap th,
+.tableWrap td {
+  padding: 0.62rem;
+  border-bottom: 1px solid #ecf0ea;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.tableWrap th {
+  background: #edf6e6;
+  color: #23403e;
+  position: sticky;
+  top: 0;
+}
+
+@media (max-width: 980px) {
+  .controls,
+  .metrics,
+  .tips {
+    grid-template-columns: 1fr;
+  }
+}
